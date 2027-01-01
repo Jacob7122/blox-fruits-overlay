@@ -1,0 +1,469 @@
+# Blox Fruits game data used by the overlay. Edit this file when the game updates, then restart the overlay.
+# A line starting with # is a note and is ignored.
+#
+# Checked: 2026-12-31 (game version shown on screen: v31.0.3)
+#
+# Sources
+#   [BX] https://bloxodes.com/wiki/blox-fruits/quests and /stats        updated 2026-10-21
+#   [OL] https://outputlag.com/guides/blox-fruits-leveling-guide-complete-route-from-level-1-to-max-level/
+#                                                                       updated 2026-10-11, checked for Update 30.1
+#   [TG] https://www.thegamer.com/roblox-blox-fruits-quest-location-guide/   updated 2024-01-03 (old)
+#   [RB] https://www.roblox.com/games/2753915549/Blox-Fruits            official page: "Current level cap: 3000"
+#   [RG] https://rblxguide.com/games/blox-fruits/updates/blox-fruits-leveling-guide   EXP formula, seen in a search result
+#   Secrets: [BB] https://bestblox.com/blox-fruits/island-secrets/ (Dec 27)   [BF] https://bffr.fr/wiki/en/mecaniques/island-secrets/
+#            (2026-12-30)   [TW] https://techwiser.com/blox-fruits-island-secrets/ (2026-09-09)
+#            [RI] https://rblxguide.com/games/blox-fruits/updates/blox-fruits-island-secrets-secret-levels-guide (2026-12-07)
+#   Unlocks: [RK] https://rankedboost.com/roblox/blox-fruits/map/ (2026-12-24)
+#            [AH] https://allthings.how/blox-fruits-how-to-get-the-saber-and-beat-the-saber-expert/ (2026-09-13)
+#            [RD] https://robloxden.com/game-codes/blox-fruits/guides/how-to-get-saber-in-blox-fruits-full-puzzle-guide (2026-11-23)
+#   Second check: [RQ] https://rblxguide.com/games/blox-fruits/quests (2026-11-04)
+#            [RV] https://rblxguide.com/games/blox-fruits/updates/race-v2-v3-requirements (2026-12-07)
+#            [A3] https://allthings.how/blox-fruits-how-to-get-level-3000-island-secrets/ (2026-09-06)
+#   Island Secrets were compared with the Blox Fruits wiki on Fandom on 2026-12-31.
+
+checked = "2026-12-31"
+
+[levels]
+cap = 3000            # [RB]
+grind_cap = 2800      # [OL][BX] quests and kills stop giving levels here
+secret_note = "Levels 2,800 to 3,000 come only from Island Secrets: 40 secrets, 5 levels each."  # [OL][BX]
+# EXP needed for one level = round up( a * level^b + c ).   [RG]
+# Confirmed on your screen at level 368 (1,594,054) and by [A3] for levels 2800 to 2804 together (849,526,797).
+exp_a = 2.0
+exp_b = 2.3
+exp_c = 84
+
+[stats]
+points_per_level = 3  # [BX]; the exact number of points you start with is not confirmed
+# What one point gives  [BX]
+melee   = "+0.5 fighting style damage and +5 Energy"
+defense = "+5 Health"
+sword   = "+0.5 sword damage"
+gun     = "+0.5 gun damage"
+fruit   = "+0.5 Blox Fruit damage"
+
+# Share of points for each build while leveling. The guides agree on "your damage stat first, then Defense, do not
+# spread points evenly" [OL]. The exact percentages are this overlay's own suggestion, not an official rule.
+[builds.Fruit]
+fruit = 50
+melee = 25
+defense = 25
+[builds.Sword]
+sword = 50
+melee = 25
+defense = 25
+[builds.Gun]
+gun = 50
+melee = 25
+defense = 25
+[builds.Melee]
+melee = 60
+defense = 40
+
+[seas]                # level needed to enter
+second = 700
+third = 1500
+
+# Quests: [ level, enemy, island, sea, EXP reward, boss?, note ]
+# EXP is the normal reward without any boost. An empty note means at least two sources agree.
+# Every reward was compared with [BX] or [RQ] on 2026-12-30. Both draw on the same wiki, so they are not fully independent.
+# Compared row by row with the Blox Fruits wiki on Fandom on 2026-12-31. Money and kill counts are left out.
+[quests]
+list = [
+  [1,    "Bandit or Trainee",     "Starter Island",    1, 300,       false, ""],
+  [10,   "Monkey",                "Jungle",            1, 2300,      false, ""],
+  [15,   "Gorilla",               "Jungle",            1, 4500,      false, ""],
+  [20,   "Gorilla King",          "Jungle",            1, 9500,      true,  ""],
+  [30,   "Pirate",                "Pirate Village",    1, 13000,     false, ""],
+  [40,   "Brute",                 "Pirate Village",    1, 22000,     false, ""],
+  [55,   "Chef",                  "Pirate Village",    1, 45000,     true,  ""],
+  [60,   "Desert Bandit",         "Desert",            1, 45000,     false, ""],
+  [75,   "Desert Officer",        "Desert",            1, 65000,     false, ""],
+  [90,   "Snow Bandit",           "Frozen Village",    1, 90000,     false, ""],
+  [100,  "Snowman",               "Frozen Village",    1, 150000,    false, ""],
+  [105,  "Yeti",                  "Frozen Village",    1, 220000,    true,  ""],
+  [120,  "Chief Petty Officer",   "Marine Fortress",   1, 225000,    false, ""],
+  [130,  "Vice Admiral",          "Marine Fortress",   1, 415000,    true,  ""],
+  [150,  "Sky Bandit",            "Skylands",          1, 315000,    false, ""],
+  [175,  "Dark Master",           "Skylands",          1, 450000,    false, ""],
+  [190,  "Prisoner",              "Prison",            1, 550000,    false, ""],
+  [210,  "Dangerous Prisoner",    "Prison",            1, 780000,    false, ""],
+  [225,  "Ruthless Prisoner",     "Prison",            1, 900000,    false, ""],
+  [230,  "Warden",                "Prison",            1, 1000000,   true,  ""],
+  # Chief Warden and Swan were removed in Update 30, according to [OL].
+  [250,  "Toga Warrior",          "Colosseum",         1, 1100000,   false, ""],
+  [275,  "Gladiator",             "Colosseum",         1, 1300000,   false, ""],
+  [300,  "Military Soldier",      "Magma Village",     1, 1700000,   false, ""],
+  [325,  "Military Spy",          "Magma Village",     1, 2000000,   false, ""],
+  [350,  "Magma General",         "Magma Village",     1, 3000000,   true,  ""],
+  [375,  "Fishman Warrior",       "Underwater City",   1, 3050000,   false, ""],
+  [400,  "Fishman Commando",      "Underwater City",   1, 3350000,   false, ""],
+  [425,  "Fishman Lord",          "Underwater City",   1, 4250000,   true,  ""],
+  [450,  "God's Guard",           "Upper Skylands",    1, 4250000,   false, ""],
+  [475,  "Shanda",                "Upper Skylands",    1, 5000000,   false, ""],
+  [500,  "Sky Warlord",           "Upper Skylands",    1, 5700000,   true,  ""],
+  [525,  "Royal Squad",           "Upper Skylands",    1, 5800000,   false, ""],
+  [550,  "Royal Soldier",         "Upper Skylands",    1, 6300000,   false, ""],
+  [575,  "Lightning God",         "Upper Skylands",    1, 8000000,   true,  ""],
+  [625,  "Galley Pirate",         "Fountain City",     1, 7500000,   false, ""],
+  [650,  "Galley Captain",        "Fountain City",     1, 8500000,   false, ""],
+  [675,  "Cyborg",                "Fountain City",     1, 10000000,  true,  ""],
+  [700,  "Raider",                "Kingdom of Rose",   2, 8750000,   false, ""],
+  [725,  "Mercenary",             "Kingdom of Rose",   2, 9750000,   false, ""],
+  [750,  "Diamond",               "Kingdom of Rose",   2, 12500000,  true,  ""],
+  [775,  "Swan Pirate",           "Kingdom of Rose",   2, 11500000,  false, ""],
+  [800,  "Factory Staff",         "Kingdom of Rose",   2, 13000000,  false, ""],
+  [850,  "Jeremy",                "Kingdom of Rose",   2, 16000000,  true,  ""],
+  [875,  "Marine Lieutenant",     "Green Zone",        2, 15000000,  false, ""],
+  [900,  "Marine Captain",        "Green Zone",        2, 16500000,  false, ""],
+  [925,  "Orbitus",               "Green Zone",        2, 19000000,  true,  ""],
+  [950,  "Zombie",                "Graveyard Island",  2, 19000000,  false, ""],
+  [975,  "Vampire",               "Graveyard Island",  2, 20500000,  false, ""],
+  [1000, "Snow Trooper",          "Snow Mountain",     2, 22500000,  false, ""],
+  [1050, "Winter Warrior",        "Snow Mountain",     2, 24000000,  false, ""],
+  [1100, "Lab Subordinate",       "Hot and Cold",      2, 25500000,  false, ""],
+  [1125, "Horned Warrior",        "Hot and Cold",      2, 27000000,  false, ""],
+  [1150, "Smoke Admiral",         "Hot and Cold",      2, 32500000,  true,  ""],
+  [1175, "Magma Ninja",           "Hot and Cold",      2, 29000000,  false, ""],
+  [1200, "Lava Pirate",           "Hot and Cold",      2, 31000000,  false, ""],
+  [1250, "Ship Deckhand",         "Cursed Ship",       2, 33000000,  false, ""],
+  [1275, "Ship Engineer",         "Cursed Ship",       2, 35500000,  false, ""],
+  [1300, "Ship Steward",          "Cursed Ship",       2, 37500000,  false, ""],
+  [1325, "Ship Officer",          "Cursed Ship",       2, 39500000,  false, ""],
+  [1350, "Arctic Warrior",        "Ice Castle",        2, 41000000,  false, ""],
+  [1375, "Snow Lurker",           "Ice Castle",        2, 43000000,  false, ""],
+  [1400, "Awakened Ice Admiral",  "Ice Castle",        2, 45000000,  true,  ""],
+  [1425, "Sea Soldier",           "Forgotten Island",  2, 47000000,  false, ""],
+  [1450, "Water Fighter",         "Forgotten Island",  2, 49000000,  false, ""],
+  [1475, "Tide Keeper",           "Forgotten Island",  2, 51000000,  true,  ""],
+  [1500, "Pirate Millionaire",    "Port Town",         3, 53000000,  false, ""],
+  [1525, "Pistol Billionaire",    "Port Town",         3, 55500000,  false, ""],
+  [1550, "Stone",                 "Port Town",         3, 60000000,  true,  ""],
+  [1575, "Dragon Crew Warrior",   "Hydra Island",      3, 58000000,  false, ""],
+  [1600, "Dragon Crew Archer",    "Hydra Island",      3, 60500000,  false, ""],
+  [1625, "Hydra Enforcer",        "Hydra Island",      3, 62500000,  false, ""],
+  [1650, "Venomous Assailant",    "Hydra Island",      3, 64500000,  false, ""],
+  [1675, "Hydra Leader",          "Hydra Island",      3, 70000000,  true,  ""],
+  [1700, "Marine Commodore",      "Great Tree",        3, 68000000,  false, ""],
+  [1725, "Marine Rear Admiral",   "Great Tree",        3, 70500000,  false, ""],
+  [1750, "Kilo Admiral",          "Great Tree",        3, 78000000,  true,  ""],
+  [1775, "Fishman Raider",        "Floating Turtle",   3, 73000000,  false, ""],
+  [1800, "Fishman Captain",       "Floating Turtle",   3, 75500000,  false, ""],
+  [1825, "Forest Pirate",         "Floating Turtle",   3, 78000000,  false, ""],
+  [1850, "Mythological Pirate",   "Floating Turtle",   3, 81000000,  false, ""],
+  [1875, "Captain Elephant",      "Floating Turtle",   3, 90000000,  true,  ""],
+  [1900, "Jungle Pirate",         "Floating Turtle",   3, 85000000,  false, ""],
+  [1925, "Musketeer Pirate",      "Floating Turtle",   3, 87500000,  false, ""],
+  [1950, "Beautiful Pirate",      "Floating Turtle",   3, 100000000, true,  ""],
+  [1975, "Reborn Skeleton",       "Haunted Castle",    3, 90000000,  false, "some wiki pages say 91M EXP"],
+  [2000, "Living Zombie",         "Haunted Castle",    3, 93500000,  false, ""],
+  [2025, "Demonic Soul",          "Haunted Castle",    3, 96000000,  false, ""],
+  [2050, "Possessed Mummy",       "Haunted Castle",    3, 98500000,  false, ""],
+  [2075, "Peanut Scout",          "Peanut Land",       3, 100000000, false, ""],
+  [2100, "Peanut President",      "Peanut Land",       3, 102500000, false, ""],
+  [2125, "Ice Cream Chef",        "Ice Cream Land",    3, 105000000, false, ""],
+  [2150, "Ice Cream Commander",   "Ice Cream Land",    3, 107500000, false, ""],
+  [2175, "Cake Queen",            "Ice Cream Land",    3, 112500000, true,  ""],
+  [2200, "Cookie Crafter",        "Cake Land",         3, 110000000, false, ""],
+  [2225, "Cake Guard",            "Cake Land",         3, 112500000, false, ""],
+  [2250, "Baking Staff",          "Cake Land",         3, 115000000, false, ""],
+  [2275, "Head Baker",            "Cake Land",         3, 117500000, false, ""],
+  [2300, "Cocoa Warrior",         "Chocolate Land",    3, 120000000, false, ""],
+  [2325, "Chocolate Bar Battler", "Chocolate Land",    3, 122500000, false, ""],
+  [2350, "Sweet Thief",           "Chocolate Land",    3, 125000000, false, ""],
+  [2375, "Candy Rebel",           "Chocolate Land",    3, 127500000, false, ""],
+  [2400, "Candy Pirate",          "Candy Cane Land",   3, 129000000, false, ""],
+  [2425, "Snow Demon",            "Candy Cane Land",   3, 131000000, false, ""],
+  [2450, "Isle Outlaw",           "Tiki Outpost",      3, 133000000, false, ""],
+  [2475, "Island Boy",            "Tiki Outpost",      3, 135000000, false, ""],
+  [2500, "Sun-kissed Warrior",    "Tiki Outpost",      3, 137000000, false, ""],
+  [2525, "Isle Champion",         "Tiki Outpost",      3, 139000000, false, ""],
+  [2550, "Serpent Hunter",        "Tiki Outpost",      3, 141000000, false, ""],
+  [2575, "Skull Slayer",          "Tiki Outpost",      3, 143000000, false, ""],
+  [2600, "Reef Bandit",           "Submerged Island",  3, 145000000, false, "needs the Tyrant of the Skies beaten first"],
+  [2625, "Coral Pirate",          "Submerged Island",  3, 147000000, false, ""],
+  [2650, "Sea Chanter",           "Submerged Island",  3, 150000000, false, ""],
+  [2675, "Ocean Prophet",         "Submerged Island",  3, 152000000, false, ""],
+  [2675, "High Disciple",         "Submerged Island",  3, 154000000, false, "the enemy is level 2700; one wiki page says the quest opens at 2700 too"],
+  [2700, "Grand Devotee",         "Submerged Island",  3, 156000000, false, "the enemy is level 2725; one wiki page says the quest opens at 2725 too"],
+]
+
+# The 40 Island Secrets: [ island, name, how, when, note ]
+# when: "any" = whenever you like, "wait" = starts by itself after you spend time on the island, "hour" = awakened boss
+# on the hour, "last" = after all the others. Names and steps from [BB], checked against [BF] and [TW]. A note marks
+# what the guides disagree about.
+[secrets]
+rules = "Each secret gives 5 levels, up to level 3,000. Your level goes up by 5 at once and your EXP bar stays the same (seen on your screen on 2026-12-30: 372 to 377). If you only get 2 levels, talk to the same person again before you leave the game."
+list = [
+  ["Middle Town", "Early Access", "Break the window near the Experienced Captain and wait for Janus. Take the key behind the Aura Editor, open the back door, then return to Janus.", "wait", "Janus comes once a day (UTC) for 30 minutes, on all servers at once. Changing server does not help."],
+  ["Middle Town", "Lookout Duty", "Choose Keep Lookout with the Experienced Captain, count the ships in four waves and answer all four questions.", "any", ""],
+  ["Middle Town", "X Marks the Spot", "Punch trees, barrels, lamps and boxes until you have the whole map. Dig up the chest and beat the skeletons.", "any", ""],
+  ["Middle Town", "The Finale", "Pick every island on the Middle Town teleporter in order, without teleporting.", "last", "Only after the other 39. Order: your starter island, Jungle, Pirate Village, Desert, Frozen Village, Marine Fortress, Lower Skylands, Prison, Colosseum, Magma Village, Underwater City, Upper Skylands, Fountain City."],
+  ["Jungle", "Zipline Repair", "Pick up the grappling hook by the boss island, climb the tree platform and aim at the platform across the water.", "any", ""],
+  ["Jungle", "The Thieving Monkey", "Follow the footprints to a big tree, hit it, beat the monkey and bring the hat to the Adventurer.", "wait", "One wiki page says the footprints only show while an awakened boss is alive."],
+  ["Jungle", "Awakened Gorilla King", "Hit the banana tree near the boss until enough bananas fall, then beat him.", "hour", ""],
+  ["Pirate Village", "Free the Windmill", "Cut the ropes on the windmill with a sword, then talk to the Pirate Adventurer.", "any", "Needs Air Jump."],
+  ["Pirate Village", "Tavern Brawl", "Break the tavern door, beat the Tavern Pirates, then talk to the owner and the Pirate Adventurer.", "wait", ""],
+  ["Pirate Village", "Awakened Chef", "Cook the stew upstairs in the tavern with the ingredients it asks for, then beat Chef.", "hour", "The ingredients change each time. You have 5 minutes to cook."],
+  ["Desert", "Save Hasan", "Step on the silver chest near the big pyramid, beat the skeletons, then talk to Hasan and the Desert Merchant.", "any", ""],
+  ["Desert", "Rune Cleanup", "Clean the eight sandy monoliths near the temple with melee or sword hits, then talk to the Desert Adventurer.", "any", ""],
+  ["Desert", "Prickly Harvest", "Take the job from the Desert Merchant and bring ten cactus petals.", "wait", "One guide says do Save Hasan first."],
+  ["Frozen Village", "Breaking the Ice", "Break the ice around the Ability Teacher in the large cave and talk to him.", "any", ""],
+  ["Frozen Village", "Build A Snowman", "Roll the snow piles into three big balls, push them together, then talk to the Villager.", "wait", "The snow piles come with the heavy snow message in chat."],
+  ["Frozen Village", "Awakened Yeti", "Turn on Aura, break the three green ice blocks around the island, then beat Yeti.", "hour", ""],
+  ["Marine Fortress", "Raise the Flag", "Take the job from Parlus in the watchtower, get the rope at the far left and finish the flagpole game.", "any", "Needs Air Jump."],
+  ["Marine Fortress", "Pirate Raid", "Wait for the alert, then sink every attacking ship with the turrets.", "wait", "The ships arrive 5 minutes after the alert. If none come, talk to Parlus."],
+  ["Marine Fortress", "Awakened Vice Admiral", "When the cannons fire, destroy the top half of the central building, then beat him.", "hour", ""],
+  ["Skylands", "Missing Lightning Bolt", "Break the dark gray flashing cloud and bring the bolt to the Mad Scientist.", "any", ""],
+  ["Skylands", "Return the Treasure", "Enter the castle through the roof hatch, beat the invaders, read the code on the table and enter it at the vault.", "wait", ""],
+  ["Skylands", "Unexpected Guest", "Hit the yellow cloud three times, beat the enemies and open the diamond chest.", "wait", "The only secret you can repeat."],
+  ["Prison", "Prison Break", "Find and beat the three escaping prisoners, then talk to the Jail Keeper.", "any", ""],
+  ["Prison", "Mysterious Key", "Take the key from behind the Warden, open the gate on the top floor, try to take the coat, beat the guard, then take it.", "any", "One wiki page says to show the coat to the jailer after."],
+  ["Prison", "Awakened Warden", "In the right-hand room pull the four levers in order, then beat the Warden.", "hour", "From the left: 2nd, 3rd, 4th, 1st. Colors: red, blue, green, blue."],
+  ["Colosseum", "Gladiatorial Combat", "Talk to the Colosseum Emperor and beat three waves without dying.", "any", ""],
+  ["Colosseum", "Previous Champions", "Hit each of the four statues with the matching weapon: sword, fruit, fist and gun.", "any", ""],
+  ["Colosseum", "Crowded Colosseum", "Shoot the gray target on a pillar, then hit 18 targets within 90 seconds.", "wait", ""],
+  ["Magma Village", "Magma Nest", "Break the geyser in the lava lake, beat the small elementals in each round, then the big one and any that come out of it.", "any", "Wiki pages differ on the rounds."],
+  ["Magma Village", "Magma Ore Extraction", "Go down the mineshaft at the back of the island, avoid the lights and destroy the drill.", "wait", ""],
+  ["Magma Village", "Awakened Magma General", "Break the five small lava geysers around the volcano, then beat him.", "hour", ""],
+  ["Underwater City", "Ride the Bubble", "Jump into a white bubble rising from the coral, open the chest in the cove and beat three enemies.", "any", ""],
+  ["Underwater City", "Scattered Light", "Turn the crystals right of the Fishman Lord's castle so the light hits the marked wall, then talk to the teacher.", "any", ""],
+  ["Underwater City", "Awakened Fishman Lord", "Find the black pearl in the nearby clams, then beat him.", "hour", ""],
+  ["Upper Skylands", "The Old Temple", "Take the job from the sky quest giver, break the temple door, turn each energy tower to face the next in a circle, then bring the intel back.", "any", "Dodge the lightning on the way back."],
+  ["Upper Skylands", "Awakened Sky Warlord", "Attack the dark clouds above his building, then beat him.", "hour", ""],
+  ["Upper Skylands", "Awakened Lightning God", "Hit the bell six times in a row, each time with the weapon type it shows, then beat him.", "hour", ""],
+  ["Fountain City", "Pipe Repairs", "Straighten the fountain's pipes with melee hits, then ride the boat off the top.", "any", ""],
+  ["Fountain City", "Sewer Gang", "Lift the plate left of the Freezeburg Quest Giver, clear the sewer rooms and beat the boss in the third.", "wait", "One wiki page says the plate can be lifted about every 15 minutes."],
+  ["Fountain City", "Awakened Cyborg", "Hit the damaged wires around Cyborg to repair them, then beat him.", "hour", ""],
+]
+
+# One-time quests that unlock something: [ level, name, where, how, note ]
+[unlocks]
+list = [
+  [200,  "Saber puzzle", "Jungle", "Press the 5 jungle buttons, use the torch in the Desert, fill the cup in the Frozen Village, help the Sick Man, talk to the Rich Man in Pirate Village, beat the Mob Boss, go back to the Rich Man for the relic and open the jungle door with it. Then beat the Saber Expert.", "Gives the Saber. You can start earlier, but the last room needs level 200. Also needed for Instinct (level 300 and 750,000 Beli)."],
+  [700,  "Reach the Second Sea", "Prison, then Frozen Village", "Get the key from the Military Detective at the Prison, open the door in the Frozen Village cave, beat the Ice Admiral, report back to the Detective, then talk to the Experienced Captain in Middle Town.", "One wiki page says reporting back is optional."],
+  [850,  "Bartilo's quest", "Kingdom of Rose", "Beat 50 Swan Pirates for Bartilo in the Cafe, beat Jeremy, then press the 8 symbols in order under the Colosseum.", "Needed for Race V2, the Third Sea and the Manager's hints. The code is on a table in Don Swan's Mansion."],
+  [850,  "Race V2", "Green Zone", "Finish Bartilo's quest first, then bring the Alchemist three flowers and 500,000 Beli.", "Blue flower at night, red by day, yellow from Second Sea enemies. Draco has its own quest."],
+  [1500, "Reach the Third Sea", "Kingdom of Rose", "Finish Bartilo's quest, give Trevor a fruit worth 1M or more, beat Don Swan, press the 8 buttons at King Red Head's cell, bring rip_indra to half health, then talk to Mr. Captain in the Green Zone.", ""],
+]
+
+# Timers. Times are in minutes and were checked on 2026-12-31; none of them was timed in the game by us.
+# Official source for Free fruit and Christmas only; the rest are players' numbers, some several years old.
+# Compared with the Blox Fruits wiki on Fandom, opened by hand, on 2026-12-31.
+# clock: "utc"    = same moment for everybody: every `every` minutes, counted from 00:00 UTC plus `first`
+#        "server" = each server has its own: counts from the moment you press a button
+#        "date"   = happens once, at `at`
+# every = [shortest, longest] gap between two starts. Without it the timer runs once.
+# new_server = first start after a server opens. after = the button means "it just died", next start that much later.
+# weekend = gap on Saturday and Sunday. until = the event stops for good then.
+# Sources: [B] https://bffr.fr/wiki/en/  [W] https://bloxfruitswiki.org/wiki/  [AT] https://allthings.how/
+#          [EV] Roblox's own event list: apis.roblox.com/virtual-events/v1/universes/994732206/virtual-events
+# Left out, because guides disagree or there is no fixed gap: Mirage Island (random), Greybeard,
+# Soul Reaper, rip_indra, Darkbeard, Dough King.
+[[events]]
+name = "Sword dealer"
+where = "Second Sea"
+clock = "server"
+every = [300, 330]
+stay = 15
+new_server = [240, 270]
+note = "Legendary Sword Dealer. One random sword per visit, and he leaves early if somebody buys it. About every 5 h 15 min, give or take 15 min; the wiki agrees, other guides say 3 to 6 hours. Ask the Manager in the Cafe and pick his answer below for a better time."
+[[events]]
+name = "Fruit spawn"
+where = "A random island in your sea"
+clock = "server"
+every = [60, 60]
+weekend = 45
+stay = 20
+new_server = [60, 60]
+note = "A fruit appears every hour and every 45 minutes on weekends, and vanishes after 20 to 25 minutes. The wiki says that after you pick one up, you may have to wait 40 to 60 minutes for another."
+[[events]]
+name = "Full moon"
+where = "All seas, at night"
+clock = "server"
+every = [160, 193]
+stay = 11
+new_server = [54, 55]
+note = "The eighth night. Press the button when the full moon rises."
+[[events]]
+name = "Cursed Captain"
+where = "Second Sea, from level 1,325, at night"
+clock = "server"
+every = [60, 72]
+stay = 10
+new_server = [54, 55]
+note = "Every third night, and always at a server's first full moon. How long he stays is not confirmed."
+[[events]]
+name = "Factory raid"
+where = "Second Sea, from level 700"
+clock = "server"
+every = [90, 95]
+stay = 5
+note = "Opens 1 h 30 min after the last raid ended, and you have 5 minutes to break the core. Press the button when it opens."
+[[events]]
+name = "Pirate raid"
+where = "Third Sea, Castle on the Sea"
+clock = "server"
+every = [75, 75]
+stay = 5
+note = "Every 1 h 15 min, with a 20 second warning. How long it lasts is not confirmed."
+[[events]]
+name = "Elite pirate"
+where = "Third Sea, from level 1,750"
+clock = "server"
+after = [8.75, 10]
+stay = 30
+note = "The next one comes about 9 to 10 minutes after the last one was beaten, and waits until somebody beats it."
+[[events]]
+name = "Fruit stock"
+where = "Blox Fruit Dealer, all seas"
+clock = "utc"
+every = [240, 240]
+stay = 5
+note = "New fruits for sale every 4 hours, at the same moment on every server."
+[[events]]
+name = "Mirage stock"
+where = "Advanced Fruit Dealer, Mirage Island"
+clock = "utc"
+every = [120, 120]
+stay = 5
+note = "New stock every 2 hours. This is the stock only: the island itself appears at random and has no timer."
+[[events]]
+name = "Free fruit"
+where = "North Pole, Christmas event"
+clock = "utc"
+every = [240, 240]
+first = 60
+stay = 5
+until = 2027-01-04T05:00:00Z
+note = "Every 4 hours until January 4 (official). Expected at 01, 05, 09, 13, 17 and 21 UTC; check the countdown in the game."
+[[events]]
+name = "Christmas ends"
+where = "All seas"
+clock = "date"
+at = 2027-01-04T05:00:00Z
+stay = 1
+note = "Official end of the Christmas event, from Roblox's own event list."
+
+# What the Manager in the Cafe says, and how many minutes away the dealer's arrival is (negative = already came).
+[[dealer_hints]]
+says = "Some pirates said they ran into him..."
+minutes = [75, 285]
+[[dealer_hints]]
+says = "A man in here claimed to see his ship nearby..."
+minutes = [15, 75]
+[[dealer_hints]]
+says = "I think he should be getting here soon"
+minutes = [0, 15]
+[[dealer_hints]]
+says = "Hey! I just saw him!"
+minutes = [-15, 0]
+[[dealer_hints]]
+says = "Meh, he left not too long ago (not on a new private server)"
+minutes = [-45, -15]
+
+# True Triple Katana, from https://allthings.how/blox-fruits-how-to-get-true-triple-katana/ and beebom.com
+[ttk]
+dealer = "Sword dealer"
+swords = ["Shizu", "Oroshi", "Saishi"]
+mastery = 300
+price = 2000000       # for each sword, and once more for the katana
+last_step = "Pay the Mysterious Man 2,000,000 Beli: Green Zone, top of the biggest beanstalk."
+spots = [
+  "Kingdom of Rose: behind the grassy rock near the Factory",
+  "Kingdom of Rose: inside the Colosseum arches",
+  "Kingdom of Rose: the waterway underneath",
+  "Green Zone: on a leaf of the biggest beanstalk",
+  "Green Zone: by Orbitus and the three big rocks",
+  "Graveyard: top of the central pillar",
+  "Remote Island: inside the middle house",
+]
+note = "He may bring a sword you already own: you cannot buy it twice, so wait for his next visit or change server. The spots come from players. If the Manager says \"Are you new to this island?\", finish the Colosseum quest (level 850) first. If he says it is too early, you joined less than 10 minutes ago: ask again later. On a new private server he says the dealer just left, until it is 30 minutes old: ignore that. The dealer never uses the same spot twice in a row."
+
+# Guides: pages of https://blox-fruits.fandom.com/wiki/ shown inside the logbook, in a border that fits them.
+# theme = any theme name, or "" for the theme you are using.
+[[guides]]
+name = "True Triple Katana"
+page = "True_Triple_Katana#Obtainment"
+theme = "Katana"
+needs = "Shizu, Oroshi and Saishi at 300 mastery each, and 8,000,000 Beli in all."
+[[guides]]
+name = "Cursed Dual Katana"
+page = "Cursed_Dual_Katana/Puzzle#Puzzle"
+theme = "Katana"
+needs = "Level 2,200, Yama and Tushita at 350 mastery, then six trials."
+[[guides]]
+name = "Skull Guitar"
+page = "Skull_Guitar/Puzzle#Puzzle"
+theme = "Venom"
+needs = "Level 2,300, a full moon and six puzzle steps, then 1 Dark Fragment, 500 Bones, 250 Ectoplasm and 5,000 fragments."
+[[guides]]
+name = "Race Awakening (V4)"
+page = "Race_Awakening/Puzzle#Guide"
+theme = "Buddha"
+needs = "Race V3, rip_indra True Form beaten, the Mirror Fractal and the Blue Gear, then full moon trials with three different races."
+[[guides]]
+name = "Tushita"
+page = "Tushita/Puzzle#How_to_Complete"
+theme = "Katana"
+needs = "Level 2,000 while rip_indra is alive: light the torches, then beat Longma."
+[[guides]]
+name = "Yama"
+page = "Yama/Puzzle#Steps"
+theme = "Katana"
+needs = "20 to 30 Elite Hunter or Player Hunter quests."
+[[guides]]
+name = "Draco race"
+page = "Draco#Obtainment"
+theme = "Dragon"
+needs = "Dragon Talon at 500 mastery, all Dojo Belts and a Dragon Egg from Prehistoric Island."
+[[guides]]
+name = "rip_indra"
+page = "Rip_indra_True_Form#Spawning"
+theme = "Pain"
+needs = "Three legendary aura colours and a God's Chalice."
+[[guides]]
+name = "Dough King"
+page = "Dough_King#Summoning"
+theme = "Wanted"
+needs = "A Sweet Chalice (God's Chalice and 10 Conjured Cocoa) and 500 enemies beaten in Cake Land."
+[[guides]]
+name = "Godhuman"
+page = "Godhuman#Obtainment"
+theme = "Buddha"
+needs = "Five fighting styles at 400 mastery, 5,000,000 Beli, 5,000 fragments, 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets and 20 Magma Ore."
+[[guides]]
+name = "Sanguine Art"
+page = "Sanguine_Art#Obtainment"
+theme = "Pain"
+needs = "A Leviathan Heart, 20 Demonic Wisps, 20 Vampire Fangs, 2 Dark Fragments, 5,000,000 Beli and 5,000 fragments."
+[[guides]]
+name = "Leviathan"
+page = "Leviathan#Summoning"
+theme = "Ice"
+needs = "Five or more players and danger level 6. Bribing the Spy (6,000 fragments) raises the chance."
+[[guides]]
+name = "Kitsune Island"
+page = "Kitsune_Island#Spawning"
+theme = "Portal"
+needs = "Danger level 6 at sea during a full moon."
+[[guides]]
+name = "Prehistoric Island"
+page = "Prehistoric_Island#Spawning"
+theme = "Magma"
+needs = "Danger level 6 at sea. A Volcanic Magnet helps."
+[[guides]]
+name = "Mirage Island"
+page = "Mirage_Island#Spawning"
+theme = "Portal"
+needs = "Level 1,500, danger level 2 to 6, and luck: there is no timer."
+[[guides]]
+name = "Shark Anchor"
+page = "Shark_Anchor#Obtainment"
+theme = "PS2"
+needs = "Shark Tooth Necklace and Terror Jaw, then a Monster Magnet, then deal 10% to the Anchored Terrorshark."
+[[guides]]
+name = "Lairs"
+page = "Lairs#Clearing_a_Lair"
+theme = "Venom"
+needs = "Third Sea, danger level 6, one to four players: beat your copies, find two keys, then the boss."

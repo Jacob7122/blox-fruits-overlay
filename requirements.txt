@@ -1,0 +1,5 @@
+PySide6-Essentials>=6.8
+numpy>=2.0
+python-xlib>=0.33; sys_platform == "linux"
+pillow>=11
+PySide6-WebEngine>=6.12; sys_platform == "win32"
