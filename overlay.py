@@ -312,10 +312,19 @@ def wiki(url):
     return url.scheme() == "https" and url.host() == "blox-fruits.fandom.com"
 
 
+# the wiki's own servers, and YouTube for videos in guides. A page asks some 250 others, all adverts and trackers
+WIKI_PARTS = ("fandom.com", "wikia.nocookie.net", "youtube.com", "youtube-nocookie.com", "ytimg.com", "googlevideo.com")
+
+
+def advert(url):
+    """Everything from the web that is not a part of the wiki. So there is no list of adverts to keep up to date."""
+    return url.scheme() in ("http", "https", "ws", "wss") and not ("." + url.host()).endswith(tuple("." + h for h in WIKI_PARTS))
+
+
 def web_view(parent):
     """A small browser that stays on the wiki, or None if Qt's web part is not installed. Other links open outside."""
     try:
-        from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineScript, QWebEngineSettings
+        from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineScript, QWebEngineSettings, QWebEngineUrlRequestInterceptor
         from PySide6.QtWebEngineWidgets import QWebEngineView
     except ImportError as e:
         print("no built-in web pages:", e, file=sys.stderr)
@@ -350,15 +359,21 @@ def web_view(parent):
                 return False
             return True
 
+    class NoAdverts(QWebEngineUrlRequestInterceptor):
+        def interceptRequest(self, info):
+            info.block(advert(info.requestUrl()))
+
     view = QWebEngineView(parent)
     profile = QWebEngineProfile("wiki", QApplication.instance())     # keeps your choices on the site between starts
     profile.setPersistentStoragePath(str(core.STORE / "wiki"))
     profile.setCachePath(str(core.STORE / "wiki-cache"))
-    fit = QWebEngineScript()        # the page is narrow in here: fold away the site's own side menus, and nothing else
+    view.adverts = NoAdverts(profile)       # without a name that lives on, Python drops it and nothing is blocked
+    profile.setUrlRequestInterceptor(view.adverts)
+    fit = QWebEngineScript()        # the page is narrow in here: fold away the site's own side menus and the empty advert boxes
     fit.setInjectionPoint(QWebEngineScript.DocumentReady)
     fit.setWorldId(QWebEngineScript.ApplicationWorld)
     fit.setSourceCode("const s = document.createElement('style'); s.textContent = "
-                      "'.global-explore-navigation, .global-navigation, .page__right-rail { display: none !important }"
+                      "'.global-explore-navigation, .global-navigation, .page__right-rail, .fandom-ad-wrapper, .fandom-ad-sticky-container, fandom-ad, .featured-video-player-container { display: none !important }"
                       " .main-container { margin-left: 0 !important; width: 100% !important }'; document.head.append(s);")
     profile.scripts().insert(fit)
     page = Page(profile, view)

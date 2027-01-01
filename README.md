@@ -94,8 +94,9 @@ It only looks at the screen, as a screenshot would. It does not touch Sober or R
 Roblox's public Community Standards ban exploits and disruptive bots and do not mention overlays. Their Terms of Use page
 could not be opened to check, so nobody can promise zero risk. Sober itself is unofficial and not supported by Roblox.
 
-The overlay sends nothing about you anywhere. Only the Guides page goes online: it is the real wiki, so Fandom and its adverts
-see your IP address and keep cookies, as in any browser (in the `wiki` folder of your overlay data). In there, sound and pop-ups are off and links
+The overlay sends nothing about you anywhere. Only the Guides page goes online: it is the real wiki, so Fandom
+sees your IP address and keeps cookies, as in any browser (in the `wiki` folder of your overlay data). Adverts and trackers from
+other companies are blocked. In there, sound and pop-ups are off and links
 cannot start programs.
 
 ## Undo
