@@ -90,7 +90,7 @@ class Watcher(QObject):
                     elif any(overlaps(box, a) for a in above):
                         state = "covered"
                     else:
-                        r = reader.read(screen.grab(box), rect[3])
+                        r = reader.read(screen.grab(box), rect[2:])
                         state = "unreadable" if not r else "ok" if r.sure else "unknown"
                 good = None
                 if r and r.sure:

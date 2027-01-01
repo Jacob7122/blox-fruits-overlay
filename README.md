@@ -65,7 +65,8 @@ other sites open in your own browser, and only when you click them. Add or chang
 - **You type:** stat points, combo damage, sword mastery and when server events start. Ticking off secrets is also up to you.
 - **It cannot tell:** which island you are on, or which quest you have taken.
 
-Reading was tested with real pictures at 1920x1080 only. Taller windows worked in simulation; windows under about 900 pixels tall are too small to read.
+The EXP text is found at any window size and shape, with or without the 2x timer. Tested with real pictures at 1920x1080, 1920x1200 and
+1728x1080, and with drawn ones from 1280x720 to 3840x2160. In windows under about 900 pixels tall the small 2x text is read less often.
 
 Keep the panel and other windows off the EXP text in the bottom left, or it pauses. If it cannot read your EXP at all, type
 it in under Settings.

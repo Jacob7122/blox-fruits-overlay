@@ -6,14 +6,17 @@ traffic, and it never sends keys or clicks.
 import json
 import re
 import time
-from collections import namedtuple
+from collections import Counter, namedtuple
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-BASE_H = 1080                       # the text was measured on a 1920x1080 game window
+BASE = (1920, 1080)                 # the text was measured on a game window of this size
 LINE = (0, 878, 400, 908)           # where the EXP line sits there: left, top, right, bottom
+BAR = (8, 5, 377, 24)               # the bar inside that strip, without the scenery around it
+AREAS = (BAR, (8, 4, 377, 24), (7, 6, 378, 25))     # tried in turn: big text starts above the bar, but so can bright scenery
+TALL = 14                           # how tall the learned characters are
 GLYPH = (18, 12)                    # every character is compared at this size
 Reading = namedtuple("Reading", "level exp need boosted boost_left sure")
 TEXT = re.compile(r"^(\d{1,3}(?:,\d{3})*)/(\d{1,3}(?:,\d{3})*)(.*)$")
@@ -65,27 +68,29 @@ def shape(gray, box, top, height):
     return v.ravel(), extra
 
 
-def pink_end(rgb):
+def pink_end(rgb, bar=BAR):
     """The column where the pink, filled part of the bar stops."""
-    c = rgb[9:21].astype(int)
+    x0, y0, x1, y1 = bar
+    c = rgb[y0 + round((y1 - y0) * 3 / 19):y0 + round((y1 - y0) * 15 / 19)].astype(int)
     pink = ((c[:, :, 0] - c[:, :, 1] > 60) & (c[:, :, 2] - c[:, :, 1] > 90)).sum(0) >= 3
-    found = np.flatnonzero(pink[7:378])
-    return 8 + int(found[-1]) if len(found) else 7
+    found = np.flatnonzero(pink[x0:x1])
+    return x0 + 1 + int(found[-1]) if len(found) else x0
 
 
-def clean(rgb, flat):
+def clean(rgb, flat, bar=BAR):
     """Only the text of the EXP bar. Everything outside the bar is blanked, so bright scenery cannot melt into the first
     digit. flat: also takes away the bar itself (pink and dark), so it looks the same behind every digit."""
     gray = rgb.min(2)
     out = np.zeros_like(gray)
-    out[6:25, 7:378] = gray[6:25, 7:378]
+    left, y0, right, y1 = bar
+    out[y0:y1, left:right] = gray[y0:y1, left:right]
     if flat:
-        end = pink_end(rgb)
-        for x0, x1 in ((7, end), (end, 378)):
+        end = pink_end(rgb, bar)
+        for x0, x1 in ((left, end), (end, right)):
             if x1 - x0 >= 12:
-                part = gray[6:25, x0:x1].astype(float)
+                part = gray[y0:y1, x0:x1].astype(float)
                 back = np.minimum(np.percentile(part, 4, axis=1), 200)[:, None]     # the bar's own shade in each row
-                out[6:25, x0:x1] = np.clip((part - back) / (255 - back) * 255, 0, 255)
+                out[y0:y1, x0:x1] = np.clip((part - back) / (255 - back) * 255, 0, 255)
     return out
 
 
@@ -107,12 +112,12 @@ class Reader:
         self.data = data
         self.sets = []
         for flat, t in json.loads(Path(templates).read_text(encoding="utf-8")):
-            self.sets.append((flat, [c for c, _, _ in t], np.array([v for _, v, _ in t]), np.array([e for _, _, e in t])))
+            self.sets.append((flat, np.array([c for c, _, _ in t]), np.array([v for _, v, _ in t]), np.array([e for _, _, e in t])))
 
-    def text(self, rgb, level=170, which=0):
+    def text(self, rgb, level=170, which=0, bar=BAR):
         """The line as text. A shape that is not clearly one character becomes "?", so it is never silently left out."""
         flat, chars, shapes, extras = self.sets[which]
-        gray = clean(rgb, flat)
+        gray = clean(rgb, flat, bar)
         boxes, top, height = lines(gray, level)
         out, worst = "", 0.0
         for b, fits in boxes:
@@ -121,26 +126,65 @@ class Reader:
                 continue
             v, e = shape(gray, b, top, height)
             d = ((shapes - v) ** 2).mean(1) + 1.5 * ((extras - e) ** 2).sum(1)
-            i, second = np.argsort(d)[:2]
-            clear = d[i] < 0.10 and d[i] < 0.60 * d[second]      # close to one character and clearly not another
+            i = d.argmin()
+            second = d[chars != chars[i]].min()
+            clear = d[i] < 0.10 and d[i] < 0.60 * second      # close to one character and clearly not another
             out += chars[i] if clear else "?"
             if "(" not in out:
                 worst = max(worst, float(d[i]))
         return out, worst
 
-    def read(self, rgb, height=BASE_H):
-        """rgb: the picture of the EXP line. height: how tall the whole game window is."""
-        if height != BASE_H:
-            from PIL import Image
-            h, w, _ = rgb.shape
-            f = BASE_H / height
-            rgb = np.asarray(Image.fromarray(rgb).resize((round(w * f), round(h * f)), Image.LANCZOS))
-        for which in range(len(self.sets)):
-            for level in (170, 200, 145):
-                r = self.parse(*self.text(rgb, level, which))
-                if r:
+    def read(self, rgb, size=BASE):
+        """rgb: the picture of the EXP line. size: width and height of the whole game window."""
+        found, seen = {}, {}
+        for area in AREAS:
+            for picture, bar in self.fits(rgb, size, area):
+                for which in range(len(self.sets)):
+                    for level in (170, 200, 185 if which else 145):     # below 170 the untreated pink fills a 6 into a 0
+                        text, worst = self.text(picture, level, which, bar)
+                        seen.setdefault(len(text), []).append(text)
+                        r = self.parse(text, worst)
+                        if r:
+                            twin = found.setdefault((r.exp, r.need), r)
+                            if twin is not r:               # one try alone can lose or mistake a digit; two do not agree by accident
+                                return r if twin.boost_left is None else twin
+            # no two tries got every character: put together what they did get, as long as none of them disagree
+            for texts in seen.values():
+                spots = [Counter(spot) for spot in zip(*texts)]
+                r = self.parse("".join(next(iter(s)) if len(s) == 1 and s.total() > 1 else "?"
+                                       for s in (spot - Counter({"?": spot["?"]}) for spot in spots)))
+                if r and not found.keys() - {(r.exp, r.need)}:
                     return r
         return None
+
+    @staticmethod
+    def fits(rgb, size, area=BAR):
+        """The picture resized so that its text is as tall as the learned characters, and where the bar is in it.
+        The bar is as wide as the window allows and as high as its height allows. The text fills the bar: the long line with
+        the 2x timer is held back by the width, the short line without it by the height. So its size is measured."""
+        from PIL import Image
+        h, w, _ = rgb.shape
+
+        def resized(f):
+            if abs(f - 1) < 0.02:
+                f, im = 1, rgb
+            else:
+                im = np.asarray(Image.fromarray(rgb).resize((round(w * f), round(h * f)), Image.LANCZOS))
+            x, y = f * size[0] / BASE[0], f * size[1] / BASE[1]
+            return im, (round(area[0] * x), round(area[1] * y), round(area[2] * x), round(area[3] * y))
+
+        done = []
+        for f in (BASE[0] / size[0], BASE[1] / size[1]):
+            im, bar = resized(f)
+            height = lines(clean(im, True, bar))[2]
+            if not height:
+                continue
+            if height != TALL:
+                f *= TALL / height
+                im, bar = resized(f)
+            if all(abs(f / g - 1) > 0.02 for g in done):
+                done.append(f)
+                yield im, bar
 
     def parse(self, text, worst=0.0):
         m = TEXT.match(text)
@@ -217,9 +261,9 @@ class Screen:
     def strip(rect):
         """Where the EXP line is on the whole desktop, for a game window at rect."""
         x, y, w, h = rect
-        f = h / BASE_H
-        return (x + round(LINE[0] * f), y + round(LINE[1] * f), round((LINE[2] - LINE[0]) * f),
-                round((LINE[3] - LINE[1]) * f))
+        f, g = w / BASE[0], h / BASE[1]
+        return (x + round(LINE[0] * f), y + round(LINE[1] * g), round((LINE[2] - LINE[0]) * f),
+                round((LINE[3] - LINE[1]) * g))
 
     def grab(self, box):
         x, y, w, h = box
